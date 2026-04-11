@@ -1,95 +1,157 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOKKAN LEBS - ECommerce Landing Page</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-    <style>
-        body {
-            background-color: #121212;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        /* Hero Section */
-        .hero {
-            background: url('hero-bg.jpg') no-repeat center center/cover;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            animation: fadeIn 1s;
-        }
-        /* Animation */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        /* Product Showcase */
-        .products {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            padding: 20px;
-        }
-        .product {
-            background-color: #1f1f1f;
-            margin: 10px;
-            border-radius: 10px;
-            padding: 20px;
-            width: 200px;
-            text-align: center;
-            transition: transform 0.2s;
-        }
-        .product:hover {
-            transform: scale(1.05);
-        }
-        /* Add styles for footer and responsive design */
-    </style>
-</head>
-<body>
-    <header class="hero">
-        <h1>DOKKAN LEBS</h1>
-        <p>Your favorite streetwear brand</p>
-        <a href="#products" class="btn">Shop Now</a>
-    </header>
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { ShoppingBag, Star, Truck, Shield, Instagram, MessageCircle, Heart } from "lucide-react";
 
-    <section id="products" class="products">
-        <div class="product">
-            <img src="product1.jpg" alt="Product 1">
-            <h2>Product 1</h2>
-            <p>Description of Product 1</p>
-            <button onclick="addToCart('Product 1')">Add to Cart</button>
-        </div>
-        <div class="product">
-            <img src="product2.jpg" alt="Product 2">
-            <h2>Product 2</h2>
-            <p>Description of Product 2</p>
-            <button onclick="addToCart('Product 2')">Add to Cart</button>
-        </div>
-        <!-- More products can be added in similar structure -->
-    </section>
+export default function DokkanRetailExperience() {
+  return (
+    <div className="bg-[#f6f6f6] text-[#111] min-h-screen">
 
-    <footer>
-        <div class="social-media">
-            <a href="https://wa.me/1234567890" target="_blank">WhatsApp</a>
-            <a href="https://instagram.com/dokkanlebs" target="_blank">Instagram</a>
-        </div>
-    </footer>
+      {/* ================= NAV ================= */}
+      <header className="flex justify-between items-center px-8 py-5 bg-white border-b sticky top-0 z-50">
+        <div className="font-bold text-xl tracking-tight">DOKKAN STORE</div>
 
-    <script>
-        function addToCart(product){
-            alert(product + ' has been added to your cart!');
-        }
-    </script>
-</body>
-</html>
+        <nav className="hidden md:flex gap-6 text-sm text-gray-600">
+          <a href="#new">New Drops</a>
+          <a href="#collection">Collection</a>
+          <a href="#insta">Instagram</a>
+          <a href="#visit">Visit Us</a>
+        </nav>
+
+        <Button className="rounded-full bg-black text-white">
+          Shop Now
+        </Button>
+      </header>
+
+      {/* ================= HERO (STORE EXPERIENCE) ================= */}
+      <section className="px-8 py-28 text-center bg-gradient-to-b from-white to-[#f3f3f3]">
+        <motion.div initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }}>
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight">
+            A Modern Sneaker Store Experience
+          </h1>
+
+          <p className="mt-5 text-gray-600 max-w-xl mx-auto">
+            Discover curated sneakers from Nike, Adidas, Asics and more —
+            straight from the heart of street culture.
+          </p>
+
+          <div className="mt-8 flex justify-center gap-4">
+            <Button className="rounded-full px-6">Explore Drops</Button>
+            <Button variant="outline" className="rounded-full px-6">
+              Contact Store
+            </Button>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ================= TRUST BAR ================= */}
+      <section className="grid md:grid-cols-3 text-center py-10 bg-white border-y">
+        <div>Authentic Sneakers Only</div>
+        <div>Fast Delivery Across Egypt</div>
+        <div>Trusted by Sneaker Lovers</div>
+      </section>
+
+      {/* ================= NEW DROPS ================= */}
+      <section id="new" className="px-8 py-24">
+        <h2 className="text-3xl font-bold mb-10">New Drops</h2>
+
+        <div className="grid md:grid-cols-4 gap-6">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Card key={i} className="overflow-hidden bg-white">
+              <div className="h-60 bg-gray-200" />
+              <CardContent className="p-4">
+                <h3 className="font-semibold">Sneaker Model {i + 1}</h3>
+                <p className="text-sm text-gray-500">Limited Store Drop</p>
+                <div className="flex justify-between mt-3">
+                  <span className="font-bold">$ {120 + i * 5}</span>
+                  <Button size="sm" className="rounded-full">
+                    Buy
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* ================= FEATURED EXPERIENCE SECTION ================= */}
+      <section className="px-8 py-24 bg-white border-y">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 className="text-4xl font-bold">
+              Feel the store experience online
+            </h2>
+            <p className="mt-4 text-gray-600">
+              We recreate the feeling of walking inside a real sneaker shop —
+              shelves, drops, and curated collections.
+            </p>
+            <Button className="mt-6 rounded-full">Visit Virtual Store</Button>
+          </div>
+
+          <div className="h-80 bg-gray-100 border rounded-2xl flex items-center justify-center">
+            Store Preview
+          </div>
+        </div>
+      </section>
+
+      {/* ================= INSTAGRAM STYLE ================= */}
+      <section id="insta" className="px-8 py-24">
+        <h2 className="text-3xl font-bold mb-8 flex items-center gap-2">
+          <Instagram /> From Instagram
+        </h2>
+
+        <div className="grid md:grid-cols-6 gap-2">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <div key={i} className="h-32 bg-gray-300" />
+          ))}
+        </div>
+      </section>
+
+      {/* ================= REVIEWS ================= */}
+      <section className="px-8 py-24 bg-white border-t">
+        <h2 className="text-3xl font-bold mb-10">What customers say</h2>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Card key={i} className="bg-gray-50">
+              <CardContent className="p-5">
+                <div className="flex gap-1 mb-2">
+                  {Array.from({ length: 5 }).map((_, j) => (
+                    <Star key={j} size={14} />
+                  ))}
+                </div>
+                <p className="text-sm text-gray-600">
+                  "Best sneaker store experience I’ve seen online. Super clean and fast."
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* ================= VISIT / CTA ================= */}
+      <section id="visit" className="px-8 py-28 text-center bg-black text-white">
+        <h2 className="text-4xl font-bold">Visit Dokkan Store</h2>
+        <p className="text-white/70 mt-3">
+          Or order instantly via WhatsApp
+        </p>
+
+        <div className="mt-8 flex justify-center gap-4">
+          <Button className="rounded-full bg-white text-black">
+            <MessageCircle className="mr-2" /> WhatsApp Order
+          </Button>
+          <Button variant="outline" className="rounded-full border-white text-white">
+            Instagram
+          </Button>
+        </div>
+      </section>
+
+      {/* ================= FOOTER ================= */}
+      <footer className="px-8 py-10 text-center text-sm text-gray-500 bg-white">
+        <div className="font-bold text-black">DOKKAN STORE</div>
+        <p className="mt-2">© 2026 All rights reserved</p>
+      </footer>
+
+    </div>
+  );
+}
